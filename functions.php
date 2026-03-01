@@ -9,6 +9,7 @@ function get_data($url) : array
     return $data;
 }
 
+
 function get_until_day($data) : string
 {
 
@@ -21,5 +22,10 @@ function get_until_day($data) : string
     default      => "Se estrena en $data días!"
     };
 
+}
+
+function get_until_day_following_production($following_production) : string 
+{
+    return "La proxima pelicula se estrena en " . $following_production["days_until"] . " días.";
 }
 ?>

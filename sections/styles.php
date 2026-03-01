@@ -42,9 +42,10 @@ body::before {
 .hero-layout {
   width: min(980px, 100%);
   display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  align-items: start;
   gap: clamp(1.25rem, 3vw, 2.5rem);
+  row-gap: clamp(1.75rem, 4vw, 2.75rem);
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: 24px;
   background: linear-gradient(145deg, rgba(9, 14, 34, 0.84), rgba(17, 24, 52, 0.74));
@@ -77,13 +78,15 @@ body::before {
   margin: 0;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .hero-poster img {
   display: block;
-  width: min(100%, 300px);
-  height: auto;
+  width: min(100%, 280px);
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center;
   border-radius: 18px;
   border: 2px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 0 5px rgba(255, 202, 40, 0.12);
