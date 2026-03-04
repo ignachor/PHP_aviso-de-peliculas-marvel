@@ -2,6 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;700&display=swap");
 
 :root {
+  --ui-scale: 0.75;
   --hero-bg-1: #090f1f;
   --hero-bg-2: #151e3f;
   --hero-red: #e62429;
@@ -26,7 +27,7 @@ body {
     linear-gradient(160deg, var(--hero-bg-1), var(--hero-bg-2));
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 4vw, 3rem);
+  padding: calc(clamp(1rem, 4vw, 3rem) * var(--ui-scale));
 }
 
 body::before {
@@ -40,17 +41,19 @@ body::before {
 }
 
 .hero-layout {
-  width: min(980px, 100%);
+  width: min(calc(980px * var(--ui-scale)), 100%);
   display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  grid-template-columns:
+    minmax(calc(220px * var(--ui-scale)), calc(280px * var(--ui-scale)))
+    minmax(0, 1fr);
   align-items: start;
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  row-gap: clamp(1.75rem, 4vw, 2.75rem);
-  padding: clamp(1rem, 3vw, 2rem);
-  border-radius: 24px;
+  gap: calc(clamp(1.25rem, 3vw, 2.5rem) * var(--ui-scale));
+  row-gap: calc(clamp(1.75rem, 4vw, 2.75rem) * var(--ui-scale));
+  padding: calc(clamp(1rem, 3vw, 2rem) * var(--ui-scale));
+  border-radius: calc(24px * var(--ui-scale));
   background: linear-gradient(145deg, rgba(9, 14, 34, 0.84), rgba(17, 24, 52, 0.74));
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 calc(18px * var(--ui-scale)) calc(45px * var(--ui-scale)) rgba(0, 0, 0, 0.35);
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -60,8 +63,8 @@ body::before {
   content: "";
   position: absolute;
   inset: -35% auto auto -20%;
-  width: 300px;
-  height: 300px;
+  width: calc(300px * var(--ui-scale));
+  height: calc(300px * var(--ui-scale));
   background: conic-gradient(
     from 120deg,
     var(--hero-red),
@@ -69,7 +72,7 @@ body::before {
     var(--hero-gold),
     var(--hero-red)
   );
-  filter: blur(42px);
+  filter: blur(calc(42px * var(--ui-scale)));
   opacity: 0.35;
   z-index: -1;
 }
@@ -83,37 +86,41 @@ body::before {
 
 .hero-poster img {
   display: block;
-  width: min(100%, 280px);
+  width: min(100%, calc(280px * var(--ui-scale)));
   aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center;
-  border-radius: 18px;
+  border-radius: calc(18px * var(--ui-scale));
   border: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 0 5px rgba(255, 202, 40, 0.12);
+  box-shadow:
+    0 calc(12px * var(--ui-scale)) calc(24px * var(--ui-scale)) rgba(0, 0, 0, 0.45),
+    0 0 0 calc(5px * var(--ui-scale)) rgba(255, 202, 40, 0.12);
   transform: translateY(0);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .hero-poster img:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.50), 0 0 0 8px rgba(31, 111, 235, 0.2);
+  transform: translateY(calc(-6px * var(--ui-scale)));
+  box-shadow:
+    0 calc(16px * var(--ui-scale)) calc(32px * var(--ui-scale)) rgba(0, 0, 0, 0.50),
+    0 0 0 calc(8px * var(--ui-scale)) rgba(31, 111, 235, 0.2);
 }
 
 .hero-content {
-  width: min(620px, 100%);
+  width: min(calc(620px * var(--ui-scale)), 100%);
   display: grid;
-  gap: 0.9rem;
+  gap: calc(0.9rem * var(--ui-scale));
 }
 
 .hero-kicker {
   margin: 0;
   display: inline-block;
   width: fit-content;
-  padding: 0.35rem 0.7rem;
+  padding: calc(0.35rem * var(--ui-scale)) calc(0.7rem * var(--ui-scale));
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--ui-scale));
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: calc(0.08em * var(--ui-scale));
   text-transform: uppercase;
   color: #ffe082;
   background: rgba(255, 202, 40, 0.14);
@@ -123,27 +130,29 @@ body::before {
 .hero-content h1 {
   margin: 0;
   font-family: "Bangers", "Impact", sans-serif;
-  letter-spacing: 1.2px;
-  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  letter-spacing: calc(1.2px * var(--ui-scale));
+  font-size: calc(clamp(2rem, 4.6vw, 3.8rem) * var(--ui-scale));
   line-height: 0.95;
   text-wrap: balance;
   color: var(--text-main);
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), 0 8px 18px rgba(230, 36, 41, 0.35);
+  text-shadow:
+    0 calc(2px * var(--ui-scale)) 0 rgba(0, 0, 0, 0.4),
+    0 calc(8px * var(--ui-scale)) calc(18px * var(--ui-scale)) rgba(230, 36, 41, 0.35);
 }
 
 .hero-question,
 .hero-release {
   margin: 0;
-  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  font-size: calc(clamp(1rem, 1.6vw, 1.1rem) * var(--ui-scale));
   line-height: 1.55;
   color: var(--text-soft);
 }
 
 .hero-release {
-  margin-top: 0.2rem;
-  padding: 0.9rem 1rem;
-  border-left: 4px solid var(--hero-gold);
-  border-radius: 10px;
+  margin-top: calc(0.2rem * var(--ui-scale));
+  padding: calc(0.9rem * var(--ui-scale)) calc(1rem * var(--ui-scale));
+  border-left: calc(4px * var(--ui-scale)) solid var(--hero-gold);
+  border-radius: calc(10px * var(--ui-scale));
   background: linear-gradient(120deg, rgba(255, 202, 40, 0.09), rgba(230, 36, 41, 0.08));
   color: #f8fbff;
   font-weight: 600;
